@@ -1,0 +1,258 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f7f7f7;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 120px;
+}
+
+.page__title {
+  margin: 0 0 28px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.demo {
+  margin-bottom: 40px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.demo__title {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+/* Collapse */
+.collapse__btn {
+  appearance: none;
+  border: none;
+  border-radius: 4px;
+  background: #0d6efd;
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.collapse__btn:hover {
+  background: #0b5ed7;
+}
+
+.collapse__panel {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  margin-top: -1px;
+}
+
+.collapse__btn {
+  border-radius: 4px 4px 0 0;
+}
+
+.collapse__inner {
+  padding: 16px;
+}
+
+.collapse__text {
+  margin: 0;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Callback Chat */
+.callback {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+}
+
+.callback__fab {
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: #e53935;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition:
+    opacity 100ms linear,
+    transform 100ms linear,
+    visibility 100ms linear;
+}
+
+.callback__fab::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.callback__fab--hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.callback__form-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.2);
+  transform-origin: bottom right;
+  transition:
+    opacity 100ms linear,
+    transform 100ms linear,
+    visibility 100ms linear;
+  pointer-events: none;
+}
+
+.callback__form-wrap--open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.callback__form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.callback__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+.callback__title {
+  margin: 0;
+  font-size: 18px;
+  text-align: center;
+}
+
+.callback__textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 110px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+}
+
+.callback__submit {
+  align-self: center;
+  border: none;
+  border-radius: 6px;
+  background: #e53935;
+  color: #fff;
+  padding: 10px 22px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Liker */
+.liker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 260px;
+  justify-content: flex-end;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.liker__stage {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  width: 0;
+  height: 0;
+}
+
+.liker__btn {
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: #e53935;
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.liker__heart {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  pointer-events: none;
+  animation: liker-fly 500ms ease-out forwards;
+}
+
+@keyframes liker-fly {
+  0% {
+    transform: translate(var(--x0), 0);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(var(--x25), -50px);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--x50), -100px);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(var(--x75), -150px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(var(--x100), -200px);
+    opacity: 0;
+  }
+}
